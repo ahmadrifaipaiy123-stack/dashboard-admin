@@ -1,0 +1,342 @@
+cat > /mnt/user-data/outputs/Settings.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Role Management | SDG Nexus</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    body { background-color: #111417; color: #e1e2e7; overflow-x: hidden; }
+    .glass-panel { background: rgba(29,32,35,0.4); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 0 1px rgba(0,242,255,0.1); }
+    .neon-glow-cyan { box-shadow: 0 0 20px rgba(0,219,231,0.15); }
+    .neon-border-cyan:hover { border-color: rgba(0,219,231,0.5); box-shadow: 0 0 15px rgba(0,219,231,0.2); }
+    .grid-bg { background-image: radial-gradient(circle at 2px 2px, rgba(0,242,255,0.05) 1px, transparent 0); background-size: 40px 40px; }
+    .particle { position: fixed; background: #00f2ff; border-radius: 50%; pointer-events: none; opacity: 0.3; z-index: 0; }
+    .scanline { width: 100%; height: 2px; background: linear-gradient(to bottom, rgba(0,242,255,0), rgba(0,242,255,0.05), rgba(0,242,255,0)); position: absolute; animation: scan 8s linear infinite; }
+    @keyframes scan { from { top: -100px; } to { top: 100%; } }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: { colors: {
+        "surface-container-lowest":"#0c0e12","on-tertiary":"#570067","tertiary":"#fff5fa","surface-bright":"#37393d","on-tertiary-fixed-variant":"#7b0090","primary-fixed-dim":"#00dbe7","secondary":"#bbc3ff","outline-variant":"#3a494b","surface-container-low":"#191c1f","on-surface-variant":"#b9cacb","tertiary-fixed":"#ffd6ff","on-primary-fixed-variant":"#004f54","tertiary-container":"#fecbff","on-background":"#e1e2e7","on-primary-fixed":"#002022","surface-container-highest":"#323539","on-secondary-fixed-variant":"#002ccd","primary-fixed":"#74f5ff","surface-tint":"#00dbe7","surface-dim":"#111417","inverse-primary":"#00696f","inverse-on-surface":"#2e3134","on-error-container":"#ffdad6","on-secondary-fixed":"#000f5d","surface":"#111417","secondary-fixed":"#dee0ff","error":"#ffb4ab","surface-container-high":"#282a2e","secondary-fixed-dim":"#bbc3ff","on-surface":"#e1e2e7","outline":"#849495","on-primary-container":"#006a71","primary-container":"#00f2ff","on-secondary":"#001d93","primary":"#e1fdff","on-secondary-container":"#b1bbff","on-error":"#690005","secondary-container":"#0231de","surface-container":"#1d2023","on-tertiary-fixed":"#350040","on-primary":"#00363a","background":"#111417","surface-variant":"#323539","inverse-surface":"#e1e2e7","error-container":"#93000a","tertiary-fixed-dim":"#f8acff","on-tertiary-container":"#a400c0"
+      }, borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+      fontFamily:{"headline-md":["Space Grotesk"],"label-sm":["JetBrains Mono"],"body-md":["Geist"],"body-lg":["Geist"],"display-lg":["Space Grotesk"]},
+      fontSize:{"headline-md":["24px",{"lineHeight":"1.3","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"1.0","letterSpacing":"0.05em","fontWeight":"500"}],"body-md":["16px",{"lineHeight":"1.5","fontWeight":"400"}]}
+      }}
+    }
+</script>
+</head>
+<body class="font-body-md text-body-md grid-bg selection:bg-primary-container/30">
+<div id="particle-container"></div>
+<div class="scanline"></div>
+
+<!-- SIDEBAR — active: System Settings -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-white/10 bg-surface/60 backdrop-blur-xl shadow-[0_0_20px_rgba(0,242,255,0.1)] flex flex-col py-6 px-4 z-50">
+    <div class="mb-10 px-2">
+        <h1 class="font-headline-md text-headline-md font-bold text-primary-container tracking-tight" data-i18n="nav.title">SDG Nexus</h1>
+        <p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-label-sm" data-i18n="nav.subtitle">Planetary OS v2.0</p>
+    </div>
+    <nav class="flex-1 space-y-2">
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Dashboard.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Datauser.html">
+            <span class="material-symbols-outlined">group</span>
+            <span data-i18n="nav.userinsights">User Insights</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Globalgoals.html">
+            <span class="material-symbols-outlined">public</span>
+            <span data-i18n="nav.globalgoals">Global Goals</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Analitycs.html">
+            <span class="material-symbols-outlined">insights</span>
+            <span data-i18n="nav.analytics">Analytics</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-primary-container bg-primary-container/10 border-r-2 border-primary-container font-body-md transition-all" href="Settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span data-i18n="nav.settings">System Settings</span>
+        </a>
+    </nav>
+    <div class="mt-auto space-y-4">
+        <button class="w-full bg-primary-container text-on-primary-container py-3 px-4 rounded-lg font-bold flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,242,255,0.3)] hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+            <span data-i18n="nav.newinitiative">New Initiative</span>
+        </button>
+        <div class="pt-4 border-t border-white/5 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary-container font-label-sm" href="#">
+                <span class="material-symbols-outlined text-[18px]">help</span>
+                <span data-i18n="nav.support">Support</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-error font-label-sm" href="#">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                <span data-i18n="nav.signout">Sign Out</span>
+            </a>
+        </div>
+    </div>
+</aside>
+
+<main class="ml-64 min-h-screen relative flex flex-col">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 w-full z-40 bg-background/40 backdrop-blur-lg border-b border-white/5 flex justify-between items-center px-8 py-4">
+        <div class="flex items-center gap-6">
+            <span class="font-headline-md text-headline-md font-black text-on-surface tracking-tight" data-i18n="header.title">SDG Command Center</span>
+            <div class="relative group">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+                <input class="bg-surface-container-low/50 border border-white/10 rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-1 focus:ring-primary-container/50 focus:border-primary-container/50 transition-all outline-none w-64"
+                    data-i18n="header.search" placeholder="Quantum Search..." type="text"/>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+    
+                <!-- LANGUAGE TOGGLE -->
+                <div class="flex items-center gap-1 bg-surface-container-high border border-white/10 rounded-full p-1">
+                    <button id="lang-en" onclick="setLang('en')" class="px-3 py-1 rounded-full text-xs font-label-sm font-bold transition-all">EN</button>
+                    <button id="lang-id" onclick="setLang('id')" class="px-3 py-1 rounded-full text-xs font-label-sm font-bold transition-all text-on-surface-variant">ID</button>
+                </div>
+            </div>
+            <div class="h-8 w-[1px] bg-white/10 mx-2"></div>
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <p class="text-xs font-bold text-on-surface" data-i18n="header.adminname">Admin User</p>
+                    <p class="text-[10px] text-primary-container" data-i18n="header.adminrole">System Admin</p>
+                </div>
+                <img alt="Administrator" class="w-10 h-10 rounded-full border border-primary-container/30 p-0.5 object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxSb2FGI1RhB7avkaaTgaFzhodZkDNFY9ooYse1shOddUv7zoM-GBt-vBQMd0ErZCJB3gY_LPbpWeAqGOTl9z0hc9329eanrlCMKM5cObUIvjp7LdVn0vkIfYvtIpUNxwQdXqpbqRD9iyzlJIiAYDj_7JDoH7n4caCfaa-JzGF0zaO8TnNRbl69FYf7gA27TZlM5wqITdLU_UJ70OD5jk7gfIRFWadszWrOQRyNQ2s6Wd0AToqJDYKhKPXcwvbuGMKsC5aBf6hwaA"/>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-8 space-y-8 flex-1">
+
+        <!-- Page Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <p class="text-primary-container font-label-sm text-[10px] tracking-[0.3em] uppercase mb-2" data-i18n="settings.breadcrumb">Security &amp; Access</p>
+                <h2 class="font-headline-md text-3xl font-bold text-on-surface" data-i18n="settings.title">Role Management</h2>
+            </div>
+            <button class="px-6 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center gap-2 shadow-[0_0_15px_rgba(0,242,255,0.3)] hover:brightness-110 transition-all w-fit">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                <span data-i18n="settings.addrole">Add New Role</span>
+            </button>
+        </div>
+
+        <!-- Permission Matrix -->
+        <div class="glass-panel p-8 rounded-xl relative overflow-hidden">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-1">
+                        <span class="material-symbols-outlined text-primary-container">shield_with_heart</span>
+                        <h2 class="font-headline-md text-xl font-bold" data-i18n="settings.matrix.title">Permission Matrix</h2>
+                    </div>
+                    <p class="text-sm text-on-surface-variant" data-i18n="settings.matrix.sub">Role-based capability controls across the system</p>
+                </div>
+                <select class="bg-surface-container-low border border-white/10 rounded-lg text-xs p-2 outline-none focus:border-primary-container transition-all">
+                    <option>All Roles</option>
+                    <option>Super Admin</option>
+                    <option>Content Manager</option>
+                    <option>Moderator</option>
+                </select>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/5">
+                            <th class="pb-4 text-on-surface-variant font-label-sm text-[10px] uppercase tracking-widest w-1/3" data-i18n="settings.col.capabilities">Capabilities</th>
+                            <th class="pb-4 text-center">
+                                <div class="inline-flex flex-col items-center gap-1">
+                                    <span class="text-primary-container font-bold text-sm" data-i18n="settings.col.superadmin">Super Admin</span>
+                                    <span class="text-[10px] text-on-surface-variant font-label-sm bg-primary-container/10 px-2 py-0.5 rounded">Full Access</span>
+                                </div>
+                            </th>
+                            <th class="pb-4 text-center border-l border-white/5">
+                                <div class="inline-flex flex-col items-center gap-1">
+                                    <span class="text-secondary font-bold text-sm" data-i18n="settings.col.contentmgr">Content Manager</span>
+                                    <span class="text-[10px] text-on-surface-variant font-label-sm bg-secondary/10 px-2 py-0.5 rounded">Operations</span>
+                                </div>
+                            </th>
+                            <th class="pb-4 text-center border-l border-white/5">
+                                <div class="inline-flex flex-col items-center gap-1">
+                                    <span class="text-tertiary-fixed-dim font-bold text-sm" data-i18n="settings.col.moderator">Moderator</span>
+                                    <span class="text-[10px] text-on-surface-variant font-label-sm bg-tertiary-fixed-dim/10 px-2 py-0.5 rounded">Safety Control</span>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                        <!-- Row 1 -->
+                        <tr class="hover:bg-white/5 transition-colors group">
+                            <td class="py-5 pr-6">
+                                <p class="text-on-surface font-medium text-sm" data-i18n="settings.perm1.title">User Lifecycle Control</p>
+                                <p class="text-xs text-on-surface-variant mt-0.5" data-i18n="settings.perm1.desc">Create, delete, and ban users globally</p>
+                            </td>
+                            <td class="py-5 text-center"><label class="relative inline-flex items-center cursor-pointer"><input checked class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                            <td class="py-5 text-center border-l border-white/5"><label class="relative inline-flex items-center cursor-pointer"><input class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                            <td class="py-5 text-center border-l border-white/5"><label class="relative inline-flex items-center cursor-pointer"><input class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-5 pr-6">
+                                <p class="text-on-surface font-medium text-sm" data-i18n="settings.perm2.title">SDG Resource Deployment</p>
+                                <p class="text-xs text-on-surface-variant mt-0.5" data-i18n="settings.perm2.desc">Modify core educational datasets and AI parameters</p>
+                            </td>
+                            <td class="py-5 text-center"><label class="relative inline-flex items-center cursor-pointer"><input checked class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                            <td class="py-5 text-center border-l border-white/5"><label class="relative inline-flex items-center cursor-pointer"><input checked class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                            <td class="py-5 text-center border-l border-white/5"><label class="relative inline-flex items-center cursor-pointer"><input class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                        </tr>
+                        <!-- Row 3 -->
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-5 pr-6">
+                                <p class="text-on-surface font-medium text-sm" data-i18n="settings.perm3.title">Audit Log Visibility</p>
+                                <p class="text-xs text-on-surface-variant mt-0.5" data-i18n="settings.perm3.desc">View all system actions and user interactions</p>
+                            </td>
+                            <td class="py-5 text-center"><label class="relative inline-flex items-center cursor-pointer"><input checked class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                            <td class="py-5 text-center border-l border-white/5"><label class="relative inline-flex items-center cursor-pointer"><input checked class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                            <td class="py-5 text-center border-l border-white/5"><label class="relative inline-flex items-center cursor-pointer"><input checked class="sr-only peer permission-toggle" type="checkbox"/><div class="w-11 h-6 bg-surface-variant rounded-full peer peer-focus:ring-2 peer-focus:ring-primary-container peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container/40"></div></label></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- User Role Assignment -->
+        <div class="glass-panel p-8 rounded-xl">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary">manage_accounts</span>
+                    <h2 class="font-headline-md text-xl font-bold" data-i18n="settings.userrole.title">User Role Assignment</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="text-primary-container text-xs font-label-sm hover:underline" data-i18n="settings.viewall">View All</button>
+                    <div class="h-4 w-[1px] bg-white/10"></div>
+                    <button class="hover:text-primary-container hover:bg-white/5 rounded-lg p-2 transition-all text-on-surface-variant">
+                        <span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    </button>
+                    <button class="hover:text-primary-container hover:bg-white/5 rounded-lg p-2 transition-all text-on-surface-variant">
+                        <span class="material-symbols-outlined text-[18px]">download</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- User Card 1 -->
+                <div class="flex gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group neon-border-cyan border border-transparent">
+                    <div class="relative flex-shrink-0">
+                        <img alt="Kaelen Vance" class="w-12 h-12 rounded-full object-cover border border-primary-container/20"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5EiW7r65D2qIjwIxpQOUZigWsptZHWxuGoJuqIDlu5owB0QwLTIZXY2Gd8vQkPmAdrI9aEkjHrFPkWBt0UjgwVb7knLAtMoyzF7YHN51q7sdzWCL9bQcIDIpxaZlNbIbBLg-fjUPV7ur5GiAtTD79js_f7glw5PkFl-PTsrRTgh6-9O0j0EcEyIG5TQ9wqHVZZcuyBrie_TUSG16wFywzknm1fX3sb8xAEm5inu_C2ASMLJpEuR0Tj1puGWc86XUSTa-rq7zBI4M"/>
+                        <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-400 border-2 border-surface rounded-full shadow-[0_0_6px_#4ade80]"></div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-on-surface">Kaelen Vance</p>
+                        <p class="text-xs text-on-surface-variant font-label-sm truncate">kaelen.vance@nexus.io</p>
+                        <p class="text-[10px] text-on-surface-variant/60 mt-1">14 minutes ago</p>
+                    </div>
+                    <div class="flex items-center gap-3 flex-shrink-0">
+                        <div class="px-3 py-1.5 bg-surface-container-high rounded-full border border-white/10 flex items-center gap-2">
+                            <span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Role:</span>
+                            <select class="bg-transparent border-none p-0 text-xs font-bold text-primary-container focus:ring-0 cursor-pointer">
+                                <option class="bg-surface">Super Admin</option>
+                                <option class="bg-surface" selected>Content Manager</option>
+                                <option class="bg-surface">Moderator</option>
+                            </select>
+                        </div>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-lg glass-panel text-on-surface-variant hover:text-white hover:bg-white/10 transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-lg glass-panel text-error hover:bg-error/10 transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                    </div>
+                </div>
+
+                <!-- User Card 2 -->
+                <div class="flex gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group neon-border-cyan border border-transparent">
+                    <div class="relative flex-shrink-0">
+                        <img alt="Lyra Belacqua" class="w-12 h-12 rounded-full object-cover border border-primary-container/20"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOiGcKK03rEjFCBqdvhkh3yUKtwvquSo42u18qfQ9AyQCnZSDj4TaCzTfXf4gYiH4zlYt0CeKvAVbK3UQbZsT_bC9Ki_3S-T4yRBr5IWlmPYsxoSUqbvJbwS15cUVNg0SgJF7G9BnAhNkB2yvGQ7YWM987PTI7ESO3rYj0V5YaW6a8by2tl2tYn8DXJulKlVAnOg7ItTUe5fsVcHJ-fx4Pn6cVZ9_wPnNe--n7MMTiz09TQ-6DiHjK85eUFQXaxOF_qcEzRFwFXsU"/>
+                        <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-surface-variant border-2 border-surface rounded-full"></div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-on-surface">Lyra Belacqua</p>
+                        <p class="text-xs text-on-surface-variant font-label-sm truncate">l.belacqua@nexus.io</p>
+                        <p class="text-[10px] text-on-surface-variant/60 mt-1">1 hour ago</p>
+                    </div>
+                    <div class="flex items-center gap-3 flex-shrink-0">
+                        <div class="px-3 py-1.5 bg-surface-container-high rounded-full border border-white/10 flex items-center gap-2">
+                            <span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Role:</span>
+                            <select class="bg-transparent border-none p-0 text-xs font-bold text-primary-container focus:ring-0 cursor-pointer">
+                                <option class="bg-surface">Super Admin</option>
+                                <option class="bg-surface">Content Manager</option>
+                                <option class="bg-surface" selected>Moderator</option>
+                            </select>
+                        </div>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-lg glass-panel text-on-surface-variant hover:text-white hover:bg-white/10 transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-lg glass-panel text-error hover:bg-error/10 transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                    </div>
+                </div>
+
+                <!-- User Card 3 -->
+                <div class="flex gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group neon-border-cyan border border-transparent">
+                    <div class="relative flex-shrink-0">
+                        <img alt="Solomon Kane" class="w-12 h-12 rounded-full object-cover border border-primary-container/20"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuALW0-l5AXCND3XrQx6ZR3QrJMjnu6sj6H7pNu5TliY0mjb4Jpg6ciBzmZRwNcm9-PiGl5RNNULKNNLRfP8Gg4U6TOGnz0qAVVMSdP9EEKg2i3Dyu0B78eYnZvQSuZJkD51QUw4ctpFJhmvJPlcKy9gQmnunNxpA7V1CRcMLNsQWDnr7_xIIBNnTico1cPnLYSDXuAI9fX6aLXjaMKzXjwXGyBoMldf6RIfdBuHc5bBQ-iXZ1oFz62V1wZ5c9A1z8zgSNuOf0V6QM8"/>
+                        <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-400 border-2 border-surface rounded-full shadow-[0_0_6px_#4ade80]"></div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-on-surface">Solomon Kane</p>
+                        <p class="text-xs text-on-surface-variant font-label-sm truncate">s.kane@nexus.io</p>
+                        <p class="text-[10px] text-on-surface-variant/60 mt-1">2 minutes ago</p>
+                    </div>
+                    <div class="flex items-center gap-3 flex-shrink-0">
+                        <div class="px-3 py-1.5 bg-surface-container-high rounded-full border border-white/10 flex items-center gap-2">
+                            <span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Role:</span>
+                            <select class="bg-transparent border-none p-0 text-xs font-bold text-primary-container focus:ring-0 cursor-pointer">
+                                <option class="bg-surface" selected>Super Admin</option>
+                                <option class="bg-surface">Content Manager</option>
+                                <option class="bg-surface">Moderator</option>
+                            </select>
+                        </div>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-lg glass-panel text-on-surface-variant hover:text-white hover:bg-white/10 transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-lg glass-panel text-error hover:bg-error/10 transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="p-8 border-t border-white/5 flex justify-between items-center">
+        <p class="text-xs text-on-surface-variant" data-i18n="footer.copy">© 2024 SDG Nexus Planetary OS. All protocols active.</p>
+        <div class="flex gap-6">
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.privacy">Privacy Neural-Link</a>
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.security">Security Core</a>
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.api">System API</a>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+    const particleContainer = document.getElementById('particle-container');
+    for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 2 + 1;
+        p.style.width = size + 'px'; p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + 'vw'; p.style.top = Math.random() * 100 + 'vh';
+        p.animate([{transform:'translate(0,0)',opacity:0},{opacity:0.3,offset:0.2},{transform:'translate('+(Math.random()*100-50)+'px,'+(Math.random()*-200)+'px)',opacity:0}],
+            {duration:(Math.random()*10+10)*1000,iterations:Infinity,delay:Math.random()*5000,easing:'ease-in-out'});
+        particleContainer.appendChild(p);
+    }
+    document.addEventListener('mousemove', (e) => {
+        document.body.style.backgroundPosition = (e.clientX/window.innerWidth*20)+'px '+(e.clientY/window.innerHeight*20)+'px';
+    });
+</script>
+<script src="lang.js"></script>
+</body>
+</html>

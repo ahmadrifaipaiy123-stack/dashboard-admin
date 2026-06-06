@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Goals | SDG Nexus</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    body { background-color: #111417; color: #e1e2e7; overflow-x: hidden; }
+    .glass-panel { background: rgba(29,32,35,0.4); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 0 1px rgba(0,242,255,0.1); }
+    .neon-glow-cyan { box-shadow: 0 0 20px rgba(0,219,231,0.15); }
+    .neon-border-cyan:hover { border-color: rgba(0,219,231,0.5); box-shadow: 0 0 15px rgba(0,219,231,0.2); }
+    .grid-bg { background-image: radial-gradient(circle at 2px 2px, rgba(0,242,255,0.05) 1px, transparent 0); background-size: 40px 40px; }
+    .particle { position: fixed; background: #00f2ff; border-radius: 50%; pointer-events: none; opacity: 0.3; z-index: 0; }
+    .scanline { width: 100%; height: 2px; background: linear-gradient(to bottom, rgba(0,242,255,0), rgba(0,242,255,0.05), rgba(0,242,255,0)); position: absolute; animation: scan 8s linear infinite; pointer-events: none; z-index: 1; }
+    @keyframes scan { from { top: -100px; } to { top: 100%; } }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .card-hover { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+    .card-hover:hover { border-color: rgba(0,242,255,0.4); box-shadow: 0 0 25px rgba(0,242,255,0.1); transform: translateY(-2px); }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: { colors: {
+        "surface-container-lowest":"#0c0e12","on-tertiary":"#570067","tertiary":"#fff5fa","surface-bright":"#37393d","on-tertiary-fixed-variant":"#7b0090","primary-fixed-dim":"#00dbe7","secondary":"#bbc3ff","outline-variant":"#3a494b","surface-container-low":"#191c1f","on-surface-variant":"#b9cacb","tertiary-fixed":"#ffd6ff","on-primary-fixed-variant":"#004f54","tertiary-container":"#fecbff","on-background":"#e1e2e7","on-primary-fixed":"#002022","surface-container-highest":"#323539","on-secondary-fixed-variant":"#002ccd","primary-fixed":"#74f5ff","surface-tint":"#00dbe7","surface-dim":"#111417","inverse-primary":"#00696f","inverse-on-surface":"#2e3134","on-error-container":"#ffdad6","on-secondary-fixed":"#000f5d","surface":"#111417","secondary-fixed":"#dee0ff","error":"#ffb4ab","surface-container-high":"#282a2e","secondary-fixed-dim":"#bbc3ff","on-surface":"#e1e2e7","outline":"#849495","on-primary-container":"#006a71","primary-container":"#00f2ff","on-secondary":"#001d93","primary":"#e1fdff","on-secondary-container":"#b1bbff","on-error":"#690005","secondary-container":"#0231de","surface-container":"#1d2023","on-tertiary-fixed":"#350040","on-primary":"#00363a","background":"#111417","surface-variant":"#323539","inverse-surface":"#e1e2e7","error-container":"#93000a","tertiary-fixed-dim":"#f8acff","on-tertiary-container":"#a400c0"
+      }, borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+      fontFamily:{"headline-md":["Space Grotesk"],"label-sm":["JetBrains Mono"],"body-md":["Geist"],"display-lg":["Space Grotesk"]},
+      fontSize:{"headline-md":["24px",{"lineHeight":"1.3","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"1.0","letterSpacing":"0.05em","fontWeight":"500"}],"body-md":["16px",{"lineHeight":"1.5","fontWeight":"400"}]}
+      }}
+    }
+</script>
+</head>
+<body class="font-body-md text-body-md grid-bg selection:bg-primary-container/30">
+<div id="particle-container"></div>
+<div class="scanline"></div>
+
+<!-- SIDEBAR — active: Global Goals -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-white/10 bg-surface/60 backdrop-blur-xl shadow-[0_0_20px_rgba(0,242,255,0.1)] flex flex-col py-6 px-4 z-50">
+    <div class="mb-10 px-2">
+        <h1 class="font-headline-md text-headline-md font-bold text-primary-container tracking-tight" data-i18n="nav.title">SDG Nexus</h1>
+        <p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-label-sm" data-i18n="nav.subtitle">Planetary OS v2.0</p>
+    </div>
+    <nav class="flex-1 space-y-2">
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Dashboard.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Datauser.html">
+            <span class="material-symbols-outlined">group</span>
+            <span data-i18n="nav.userinsights">User Insights</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-primary-container bg-primary-container/10 border-r-2 border-primary-container font-body-md transition-all" href="Globalgoals.html">
+            <span class="material-symbols-outlined">public</span>
+            <span data-i18n="nav.globalgoals">Global Goals</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Analitycs.html">
+            <span class="material-symbols-outlined">insights</span>
+            <span data-i18n="nav.analytics">Analytics</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span data-i18n="nav.settings">System Settings</span>
+        </a>
+    </nav>
+    <div class="mt-auto space-y-4">
+        <button class="w-full bg-primary-container text-on-primary-container py-3 px-4 rounded-lg font-bold flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,242,255,0.3)] hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+            <span data-i18n="nav.newinitiative">New Initiative</span>
+        </button>
+        <div class="pt-4 border-t border-white/5 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary-container font-label-sm" href="#">
+                <span class="material-symbols-outlined text-[18px]">help</span>
+                <span data-i18n="nav.support">Support</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-error font-label-sm" href="#">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                <span data-i18n="nav.signout">Sign Out</span>
+            </a>
+        </div>
+    </div>
+</aside>
+
+<main class="ml-64 min-h-screen relative flex flex-col">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 w-full z-40 bg-background/40 backdrop-blur-lg border-b border-white/5 flex justify-between items-center px-8 py-4">
+        <div class="flex items-center gap-6">
+            <span class="font-headline-md text-headline-md font-black text-on-surface tracking-tight" data-i18n="header.title">SDG Command Center</span>
+            <div class="relative group">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+                <input class="bg-surface-container-low/50 border border-white/10 rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-1 focus:ring-primary-container/50 focus:border-primary-container/50 transition-all outline-none w-64" data-i18n="header.search" placeholder="Quantum Search..." type="text"/>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+                
+                <!-- LANGUAGE TOGGLE -->
+                <div class="flex items-center gap-1 bg-surface-container-high border border-white/10 rounded-full p-1">
+                    <button id="lang-en" onclick="setLang('en')" class="px-3 py-1 rounded-full text-xs font-label-sm font-bold transition-all">EN</button>
+                    <button id="lang-id" onclick="setLang('id')" class="px-3 py-1 rounded-full text-xs font-label-sm font-bold transition-all text-on-surface-variant">ID</button>
+                </div>
+            </div>
+            <div class="h-8 w-[1px] bg-white/10 mx-2"></div>
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <p class="text-xs font-bold text-on-surface" data-i18n="header.adminname">Admin User</p>
+                    <p class="text-[10px] text-primary-container" data-i18n="header.adminrole">System Admin</p>
+                </div>
+                <img alt="Administrator" class="w-10 h-10 rounded-full border border-primary-container/30 p-0.5 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxSb2FGI1RhB7avkaaTgaFzhodZkDNFY9ooYse1shOddUv7zoM-GBt-vBQMd0ErZCJB3gY_LPbpWeAqGOTl9z0hc9329eanrlCMKM5cObUIvjp7LdVn0vkIfYvtIpUNxwQdXqpbqRD9iyzlJIiAYDj_7JDoH7n4caCfaa-JzGF0zaO8TnNRbl69FYf7gA27TZlM5wqITdLU_UJ70OD5jk7gfIRFWadszWrOQRyNQ2s6Wd0AToqJDYKhKPXcwvbuGMKsC5aBf6hwaA"/>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-8 space-y-8 flex-1">
+
+        <!-- Page Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <p class="text-primary-container font-label-sm text-[10px] tracking-[0.3em] uppercase mb-2" data-i18n="global.breadcrumb">Material Management</p>
+                <h2 class="font-headline-md text-3xl font-bold text-on-surface" data-i18n="global.title">Global Goals</h2>
+                <p class="text-sm text-on-surface-variant mt-1" data-i18n="global.subtitle">Curate and manage educational assets for global sustainability initiatives.</p>
+            </div>
+            <button class="px-6 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center gap-2 shadow-[0_0_15px_rgba(0,242,255,0.3)] hover:brightness-110 transition-all w-fit">
+                <span class="material-symbols-outlined text-[20px]">add_circle</span>
+                <span data-i18n="global.create">Create New Material</span>
+            </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="glass-panel rounded-xl p-6 flex flex-wrap gap-4 items-end">
+            <div class="flex-1 min-w-[240px] relative">
+                <label class="block text-[10px] font-label-sm uppercase text-primary-container mb-2" data-i18n="global.search.label">Search Keywords</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">manage_search</span>
+                    <input class="w-full bg-surface-container-low/50 border border-white/10 rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-1 focus:ring-primary-container/50 focus:border-primary-container/50 transition-all outline-none" data-i18n="global.search.placeholder" placeholder="Enter title or tag..." type="text"/>
+                </div>
+            </div>
+            <div class="w-full md:w-auto">
+                <label class="block text-[10px] font-label-sm uppercase text-primary-container mb-2" data-i18n="global.category.label">SDG Category</label>
+                <select class="bg-surface-container-low border border-white/10 rounded-lg py-1.5 pl-4 pr-10 text-sm focus:ring-1 focus:ring-primary-container outline-none text-on-surface-variant w-full md:w-48">
+                    <option>All Goals</option>
+                    <option>SDG 13: Climate Action</option>
+                    <option>SDG 14: Life Below Water</option>
+                    <option>SDG 15: Life on Land</option>
+                    <option>SDG 7: Clean Energy</option>
+                </select>
+            </div>
+            <div class="w-full md:w-auto">
+                <label class="block text-[10px] font-label-sm uppercase text-primary-container mb-2" data-i18n="global.date.label">Publication Date</label>
+                <input class="bg-surface-container-low border border-white/10 rounded-lg py-1.5 px-4 text-sm focus:ring-1 focus:ring-primary-container outline-none text-on-surface-variant w-full md:w-48" type="date"/>
+            </div>
+            <button class="h-9 px-4 rounded-lg bg-surface-container-high border border-white/10 text-on-surface hover:bg-white/10 transition-colors flex items-center gap-2 text-sm">
+                <span class="material-symbols-outlined text-[18px]">filter_list</span>
+                <span data-i18n="global.clear">Clear</span>
+            </button>
+        </div>
+
+        <!-- Materials Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Card 1 -->
+            <div class="glass-panel rounded-xl overflow-hidden group card-hover">
+                <div class="h-48 relative overflow-hidden">
+                    <img alt="Ocean Decarbonization" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-rwiObvR1pejFsFU_7JJWFEkVW-E202fVgQ2IBjCcbV2-UDIuYHK_c-H2TPdr7yLsfYHw2XLgfr2XebUAx0LVJbZifuqCuWnP2KH6rRYMJ6gvAOMu-VYfLdsM1xHXr3Xle5ndXFD5VMSiNfE0cM1NNIX6_jWEFwkzgNtjAdx4KGdayAsxJhI3wSRrUnX33DkJRLva7mjeWc8fKaSwVCfCpuxHrMSM0Wid8sPoGKwbI98cEL8n7LEiC_DUnXtxOl8uDKRqymuSrC0"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-70"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 bg-primary-container/20 backdrop-blur-md border border-primary-container/30 rounded-full text-primary-container font-label-sm text-[10px]">SDG 13</span>
+                    <span class="absolute top-4 right-4 px-3 py-1 bg-green-500/20 backdrop-blur-md border border-green-500/30 rounded-full text-green-400 font-label-sm text-[10px] flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                        <span data-i18n="global.status.active">ACTIVE</span>
+                    </span>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-lg font-bold text-on-surface mb-2">Ocean Decarbonization</h4>
+                    <p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Technical whitepaper on oceanic carbon sequestration pathways and ecosystem impact analysis.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <span class="text-[10px] font-label-sm text-on-surface-variant/60">UPDATED 2 DAYS AGO</span>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-panel rounded-xl overflow-hidden group card-hover">
+                <div class="h-48 relative overflow-hidden">
+                    <img alt="Clean Energy Storage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7mS2iyJbWHvoO575yxc3OzwPkSFK1Nxp3VWljhvhS-MvqMZs5UUSzUNcLNUOUsp-7PTvYOpxBluHc6fD9W-cFcRq1YEZNbe02Goppi8HJUGnp_bmDbWL9t4_48F0blYxXvjPMuHzJGweimcrR9JYGPRyZQjx4bshbu6S59ELP35ORX-qulDbDlbdENxbwP5rwXno5MnUA68DlLlrMVBDP9jt-nlMifHyRAwlV-IuCF35OR_e0xfX0uK-KnYGt9ps0Bqf3rl9SQZY"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-70"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 bg-primary-container/20 backdrop-blur-md border border-primary-container/30 rounded-full text-primary-container font-label-sm text-[10px]">SDG 7</span>
+                    <span class="absolute top-4 right-4 px-3 py-1 bg-yellow-500/20 backdrop-blur-md border border-yellow-500/30 rounded-full text-yellow-400 font-label-sm text-[10px] flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                        <span data-i18n="global.status.draft">DRAFT</span>
+                    </span>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-lg font-bold text-on-surface mb-2">Clean Energy Storage</h4>
+                    <p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Exploring solid-state battery advancements for grid-level renewable integration projects.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <span class="text-[10px] font-label-sm text-on-surface-variant/60">UPDATED 5 HOURS AGO</span>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-panel rounded-xl overflow-hidden group card-hover">
+                <div class="h-48 relative overflow-hidden">
+                    <img alt="Reforestation AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA0qty7w3T_o7sfcBdYcHclZfvp4rQ9dP64akxx0pR4aNUIRKDLj3X_W3VhSs0RPTIK37kPjbc5qRvroOvce2fZp0CZTff9kTOx-sd4f0twQyUnrzN1VZJ4Vet-GC84_Swz7i7uVnPxIvfl7t62R_i7rttsaAVGOqWyyQifYvriijIgaiY-4XBho3gv7TWavm6G4kJcTebeg84ivHzRm0JmpqlsvdpYvJlj2dU-8u4E7175LOxkqfpy3FTbtBoFEc7FTNmaCGMt4U"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-70"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 bg-primary-container/20 backdrop-blur-md border border-primary-container/30 rounded-full text-primary-container font-label-sm text-[10px]">SDG 15</span>
+                    <span class="absolute top-4 right-4 px-3 py-1 bg-green-500/20 backdrop-blur-md border border-green-500/30 rounded-full text-green-400 font-label-sm text-[10px] flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                        <span data-i18n="global.status.active">ACTIVE</span>
+                    </span>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-lg font-bold text-on-surface mb-2">Reforestation AI</h4>
+                    <p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Machine learning models for optimized seed dispersal and biome-specific growth tracking.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <span class="text-[10px] font-label-sm text-on-surface-variant/60">UPDATED 1 WEEK AGO</span>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="glass-panel rounded-xl overflow-hidden group card-hover">
+                <div class="h-48 relative overflow-hidden">
+                    <img alt="Urban Mobility Hubs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmWp3b_fhDEG0sNi8MSCpawqimLkXtADftg6AlhwyamsjSJolCUKJcMAYQVlttFfbKjEbj2rbN9eEMojk9TPXar78AUu4zdOa7bmNS3aTaLaIxqARfg1Ac25quSKGViCBRbeIQkuOR_VQSCPFBLRcBnQ7h2w2SMbeooaPPwTeHtQ_HP4iU-7leSh3Z-5hP7KUOTQAZgAFzedF1zfiBQjQUpp34fgWviSHqsKdqL_jnrwC5TJmbfO3nwHgsBXlp8xB-wpPyaSyxTrU"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-70"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 bg-primary-container/20 backdrop-blur-md border border-primary-container/30 rounded-full text-primary-container font-label-sm text-[10px]">SDG 11</span>
+                    <span class="absolute top-4 right-4 px-3 py-1 bg-green-500/20 backdrop-blur-md border border-green-500/30 rounded-full text-green-400 font-label-sm text-[10px] flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                        <span data-i18n="global.status.active">ACTIVE</span>
+                    </span>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-lg font-bold text-on-surface mb-2">Urban Mobility Hubs</h4>
+                    <p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Design frameworks for zero-emission transit interchanges in high-density smart cities.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <span class="text-[10px] font-label-sm text-on-surface-variant/60">UPDATED 3 DAYS AGO</span>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="glass-panel rounded-xl overflow-hidden group card-hover">
+                <div class="h-48 relative overflow-hidden">
+                    <img alt="Circular Poly-Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcYVgNxJLfJ5MILr1X7FZeMoZPKLlZLNm4QMobUD-BqLhrOFeDp3N8CD-r15-Zsib1DD0Aq8T3aOZD-jyrKl_W7IPB9gvV4P33vd7hfyOpYWaWvuu_WTg4MEiMHqvtuKDuxIrn4-XVRw6rmFQ8pSWtyjuBa3yOzVeuv-XcKHGyHmVXzcFxv6kutXrF70r-8ttyAOev6YiyKRqf9zvjpYQZXmRG7LGV-BDKNT7D1H10tMNh5nQakU55YwOSQddSiTNn85fHrAGHaJw"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-70"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 bg-primary-container/20 backdrop-blur-md border border-primary-container/30 rounded-full text-primary-container font-label-sm text-[10px]">SDG 12</span>
+                    <span class="absolute top-4 right-4 px-3 py-1 bg-yellow-500/20 backdrop-blur-md border border-yellow-500/30 rounded-full text-yellow-400 font-label-sm text-[10px] flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                        <span data-i18n="global.status.draft">DRAFT</span>
+                    </span>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-lg font-bold text-on-surface mb-2">Circular Poly-Lab</h4>
+                    <p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Documentation on high-efficiency polymer recycling processes for textile manufacturing.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <span class="text-[10px] font-label-sm text-on-surface-variant/60">UPDATED 12 HOURS AGO</span>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="glass-panel rounded-xl overflow-hidden group card-hover">
+                <div class="h-48 relative overflow-hidden">
+                    <img alt="Water Scarcity Intel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmTUGxQh1_9kf-md9Gf_GtjJfzvJnU2QCLje2P8u_Z-LyuXoIPSzUlk1zKi2-X4JweBRrPON7h6isifgIZp_i3ujr2Yq8Xaf0fuEpMRMIyka5NhW0XMoUjfq6yKHo1kI1C7L9DCJg6kXAzK8QgyBOibQ1jnmouQfNJtw6H_T-CLnukAXtGsSaIN1rPdsPI0EtCrz6280b6gnYryyiGBG2ZpAesHuCAjTmlVKb5mT_mKGIdsQ10AUXk-9tD8RaVegmFTjlGywRIUQk"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-70"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 bg-primary-container/20 backdrop-blur-md border border-primary-container/30 rounded-full text-primary-container font-label-sm text-[10px]">SDG 6</span>
+                    <span class="absolute top-4 right-4 px-3 py-1 bg-green-500/20 backdrop-blur-md border border-green-500/30 rounded-full text-green-400 font-label-sm text-[10px] flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                        <span data-i18n="global.status.active">ACTIVE</span>
+                    </span>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-lg font-bold text-on-surface mb-2">Water Scarcity Intel</h4>
+                    <p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Real-time aquifer depletion mapping and desalination efficiency reports for arid regions.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <span class="text-[10px] font-label-sm text-on-surface-variant/60">UPDATED 4 DAYS AGO</span>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error transition-all"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Load More -->
+        <div class="flex flex-col items-center py-8">
+            <p class="text-on-surface-variant/60 font-label-sm text-[10px] mb-4 uppercase tracking-widest" data-i18n="global.showing">Showing 6 of 142 Records</p>
+            <button class="px-8 py-3 rounded-full border border-primary-container/50 text-primary-container font-bold hover:bg-primary-container/10 transition-all flex items-center gap-2 group">
+                <span data-i18n="global.loadmore">Load More Records</span>
+                <span class="material-symbols-outlined group-hover:translate-y-1 transition-transform">keyboard_double_arrow_down</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="p-8 border-t border-white/5 flex justify-between items-center">
+        <p class="text-xs text-on-surface-variant" data-i18n="footer.copy">© 2024 SDG Nexus Planetary OS. All protocols active.</p>
+        <div class="flex gap-6">
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.privacy">Privacy Neural-Link</a>
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.security">Security Core</a>
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.api">System API</a>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+    const particleContainer = document.getElementById('particle-container');
+    for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 2 + 1;
+        p.style.width = size + 'px'; p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + 'vw'; p.style.top = Math.random() * 100 + 'vh';
+        p.animate([{transform:'translate(0,0)',opacity:0},{opacity:0.3,offset:0.2},{transform:'translate('+(Math.random()*100-50)+'px,'+(Math.random()*-200)+'px)',opacity:0}],
+            {duration:(Math.random()*10+10)*1000,iterations:Infinity,delay:Math.random()*5000,easing:'ease-in-out'});
+        particleContainer.appendChild(p);
+    }
+    document.addEventListener('mousemove', (e) => {
+        document.body.style.backgroundPosition = (e.clientX/window.innerWidth*20)+'px '+(e.clientY/window.innerHeight*20)+'px';
+    });
+</script>
+<script src="lang.js"></script>
+</body>
+</html>

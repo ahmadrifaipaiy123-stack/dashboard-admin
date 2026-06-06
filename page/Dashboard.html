@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SDG Command Center | Planetary OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    body { background-color: #111417; color: #e1e2e7; overflow-x: hidden; }
+    .glass-panel {
+        background: rgba(29, 32, 35, 0.4);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 0 1px rgba(0, 242, 255, 0.1);
+    }
+    .neon-glow-cyan { box-shadow: 0 0 20px rgba(0, 219, 231, 0.15); }
+    .neon-border-cyan:hover { border-color: rgba(0, 219, 231, 0.5); box-shadow: 0 0 15px rgba(0, 219, 231, 0.2); }
+    .grid-bg {
+        background-image: radial-gradient(circle at 2px 2px, rgba(0, 242, 255, 0.05) 1px, transparent 0);
+        background-size: 40px 40px;
+    }
+    .particle { position: fixed; background: #00f2ff; border-radius: 50%; pointer-events: none; opacity: 0.3; z-index: 0; }
+    .scanline {
+        width: 100%; height: 2px;
+        background: linear-gradient(to bottom, rgba(0, 242, 255, 0), rgba(0, 242, 255, 0.05), rgba(0, 242, 255, 0));
+        position: absolute; animation: scan 8s linear infinite;
+    }
+    @keyframes scan { from { top: -100px; } to { top: 100%; } }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+              "surface-container-lowest": "#0c0e12","on-tertiary": "#570067","tertiary": "#fff5fa",
+              "surface-bright": "#37393d","on-tertiary-fixed-variant": "#7b0090","primary-fixed-dim": "#00dbe7",
+              "secondary": "#bbc3ff","outline-variant": "#3a494b","surface-container-low": "#191c1f",
+              "on-surface-variant": "#b9cacb","tertiary-fixed": "#ffd6ff","on-primary-fixed-variant": "#004f54",
+              "tertiary-container": "#fecbff","on-background": "#e1e2e7","on-primary-fixed": "#002022",
+              "surface-container-highest": "#323539","on-secondary-fixed-variant": "#002ccd","primary-fixed": "#74f5ff",
+              "surface-tint": "#00dbe7","surface-dim": "#111417","inverse-primary": "#00696f",
+              "inverse-on-surface": "#2e3134","on-error-container": "#ffdad6","on-secondary-fixed": "#000f5d",
+              "surface": "#111417","secondary-fixed": "#dee0ff","error": "#ffb4ab",
+              "surface-container-high": "#282a2e","secondary-fixed-dim": "#bbc3ff","on-surface": "#e1e2e7",
+              "outline": "#849495","on-primary-container": "#006a71","primary-container": "#00f2ff",
+              "on-secondary": "#001d93","primary": "#e1fdff","on-secondary-container": "#b1bbff",
+              "on-error": "#690005","secondary-container": "#0231de","surface-container": "#1d2023",
+              "on-tertiary-fixed": "#350040","on-primary": "#00363a","background": "#111417",
+              "surface-variant": "#323539","inverse-surface": "#e1e2e7","error-container": "#93000a",
+              "tertiary-fixed-dim": "#f8acff","on-tertiary-container": "#a400c0"
+          },
+          "borderRadius": { "DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px" },
+          "spacing": { "section-gap": "80px","container-padding-mobile": "20px","unit": "8px","container-padding-desktop": "64px","gutter": "24px" },
+          "fontFamily": { "headline-md": ["Space Grotesk"],"display-lg-mobile": ["Space Grotesk"],"label-sm": ["JetBrains Mono"],"body-md": ["Geist"],"body-lg": ["Geist"],"display-lg": ["Space Grotesk"] },
+          "fontSize": {
+              "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+              "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+              "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+              "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+              "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+              "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+</script>
+</head>
+<body class="font-body-md text-body-md grid-bg selection:bg-primary-container/30">
+<div id="particle-container"></div>
+<div class="scanline"></div>
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-white/10 bg-surface/60 backdrop-blur-xl shadow-[0_0_20px_rgba(0,242,255,0.1)] flex flex-col py-6 px-4 z-50">
+    <div class="mb-10 px-2">
+        <h1 class="font-headline-md text-headline-md font-bold text-primary-container tracking-tight" data-i18n="nav.title">SDG Nexus</h1>
+        <p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-label-sm" data-i18n="nav.subtitle">Planetary OS v2.0</p>
+    </div>
+    <nav class="flex-1 space-y-2">
+        <a class="flex items-center gap-3 px-4 py-3 text-primary-container bg-primary-container/10 border-r-2 border-primary-container font-body-md transition-all" href="Dashboard.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Datauser.html">
+            <span class="material-symbols-outlined">group</span>
+            <span data-i18n="nav.userinsights">User Insights</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Globalgoals.html">
+            <span class="material-symbols-outlined">public</span>
+            <span data-i18n="nav.globalgoals">Global Goals</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Analitycs.html">
+            <span class="material-symbols-outlined">insights</span>
+            <span data-i18n="nav.analytics">Analytics</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary-container hover:bg-white/5 transition-all active:scale-[0.98]" href="Settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span data-i18n="nav.settings">System Settings</span>
+        </a>
+    </nav>
+    <div class="mt-auto space-y-4">
+        <button class="w-full bg-primary-container text-on-primary-container py-3 px-4 rounded-lg font-bold flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,242,255,0.3)] hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+            <span data-i18n="nav.newinitiative">New Initiative</span>
+        </button>
+        <div class="pt-4 border-t border-white/5 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary-container font-label-sm" href="#">
+                <span class="material-symbols-outlined text-[18px]">help</span>
+                <span data-i18n="nav.support">Support</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-error font-label-sm" href="#">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                <span data-i18n="nav.signout">Sign Out</span>
+            </a>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="ml-64 min-h-screen relative flex flex-col">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 w-full z-40 bg-background/40 backdrop-blur-lg border-b border-white/5 flex justify-between items-center px-8 py-4">
+        <div class="flex items-center gap-6">
+            <span class="font-headline-md text-headline-md font-black text-on-surface tracking-tight" data-i18n="header.title">SDG Command Center</span>
+            <div class="relative group">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+                <input class="bg-surface-container-low/50 border border-white/10 rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-1 focus:ring-primary-container/50 focus:border-primary-container/50 transition-all outline-none w-64"
+                    data-i18n="header.search" placeholder="Quantum Search..." type="text"/>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+               
+                <!-- LANGUAGE TOGGLE -->
+                <div class="flex items-center gap-1 bg-surface-container-high border border-white/10 rounded-full p-1">
+                    <button id="lang-en" onclick="setLang('en')"
+                        class="px-3 py-1 rounded-full text-xs font-label-sm font-bold transition-all">EN</button>
+                    <button id="lang-id" onclick="setLang('id')"
+                        class="px-3 py-1 rounded-full text-xs font-label-sm font-bold transition-all text-on-surface-variant">ID</button>
+                </div>
+            </div>
+            <div class="h-8 w-[1px] bg-white/10 mx-2"></div>
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <p class="text-xs font-bold text-on-surface" data-i18n="header.adminname">Admin User</p>
+                    <p class="text-[10px] text-primary-container" data-i18n="header.adminrole">System Admin</p>
+                </div>
+                <img alt="Administrator" class="w-10 h-10 rounded-full border border-primary-container/30 p-0.5 object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxSb2FGI1RhB7avkaaTgaFzhodZkDNFY9ooYse1shOddUv7zoM-GBt-vBQMd0ErZCJB3gY_LPbpWeAqGOTl9z0hc9329eanrlCMKM5cObUIvjp7LdVn0vkIfYvtIpUNxwQdXqpbqRD9iyzlJIiAYDj_7JDoH7n4caCfaa-JzGF0zaO8TnNRbl69FYf7gA27TZlM5wqITdLU_UJ70OD5jk7gfIRFWadszWrOQRyNQ2s6Wd0AToqJDYKhKPXcwvbuGMKsC5aBf6hwaA"/>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-8 space-y-8 flex-1">
+
+        <!-- STATS GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-panel p-6 rounded-xl group neon-border-cyan transition-all">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-primary-container/10 rounded-lg">
+                        <span class="material-symbols-outlined text-primary-container">group</span>
+                    </div>
+                    <span class="text-xs font-label-sm text-green-400 bg-green-400/10 px-2 py-1 rounded">+12%</span>
+                </div>
+                <p class="text-on-surface-variant font-label-sm text-[11px] uppercase tracking-wider" data-i18n="dash.totalusers">Total Users</p>
+                <h3 class="text-3xl font-headline-md font-bold mt-1">1,250</h3>
+            </div>
+            <div class="glass-panel p-6 rounded-xl group neon-border-cyan transition-all">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-secondary/10 rounded-lg">
+                        <span class="material-symbols-outlined text-secondary">rocket_launch</span>
+                    </div>
+                    <span class="text-xs font-label-sm text-on-surface-variant bg-white/5 px-2 py-1 rounded">Active</span>
+                </div>
+                <p class="text-on-surface-variant font-label-sm text-[11px] uppercase tracking-wider" data-i18n="dash.activeinitiatives">Active Initiatives</p>
+                <h3 class="text-3xl font-headline-md font-bold mt-1">42</h3>
+            </div>
+            <div class="glass-panel p-6 rounded-xl group neon-border-cyan transition-all border-primary-container/20">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-tertiary-container/10 rounded-lg">
+                        <span class="material-symbols-outlined text-tertiary-fixed-dim">quiz</span>
+                    </div>
+                    <span class="text-xs font-label-sm text-primary-container bg-primary-container/10 px-2 py-1 rounded animate-pulse">New</span>
+                </div>
+                <p class="text-on-surface-variant font-label-sm text-[11px] uppercase tracking-wider" data-i18n="dash.quizzesgenerated">Quizzes Generated</p>
+                <h3 class="text-3xl font-headline-md font-bold mt-1">850</h3>
+            </div>
+            <div class="glass-panel p-6 rounded-xl group neon-border-cyan transition-all">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-primary-container/10 rounded-lg">
+                        <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    </div>
+                    <span class="text-xs font-label-sm text-primary-container bg-primary-container/10 px-2 py-1 rounded">Real-time</span>
+                </div>
+                <p class="text-on-surface-variant font-label-sm text-[11px] uppercase tracking-wider" data-i18n="dash.aiinsights">AI Insights</p>
+                <h3 class="text-3xl font-headline-md font-bold mt-1">312</h3>
+            </div>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Line Chart -->
+            <div class="lg:col-span-2 glass-panel p-8 rounded-xl relative overflow-hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h2 class="font-headline-md text-xl font-bold" data-i18n="dash.usergrowth.title">User Growth Analytics</h2>
+                        <p class="text-sm text-on-surface-variant" data-i18n="dash.usergrowth.sub">Monthly retention and onboarding velocity</p>
+                    </div>
+                    <select class="bg-surface-container-low border border-white/10 rounded-lg text-xs p-2 outline-none focus:border-primary-container transition-all">
+                        <option>Last 6 Months</option>
+                        <option>Last Year</option>
+                    </select>
+                </div>
+                <div class="h-[300px] w-full relative flex items-end justify-between px-2">
+                    <div class="absolute inset-0 flex flex-col justify-between py-2 pointer-events-none">
+                        <div class="w-full border-t border-white/5"></div>
+                        <div class="w-full border-t border-white/5"></div>
+                        <div class="w-full border-t border-white/5"></div>
+                        <div class="w-full border-t border-white/5"></div>
+                    </div>
+                    <svg class="absolute inset-0 w-full h-full p-4" preserveAspectRatio="none" viewBox="0 0 100 100">
+                        <defs>
+                            <linearGradient id="lineGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2ff" stop-opacity="0.4"></stop>
+                                <stop offset="100%" stop-color="#00f2ff" stop-opacity="0"></stop>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,80 Q10,75 20,60 T40,45 T60,55 T80,20 T100,10 L100,100 L0,100 Z" fill="url(#lineGrad)"></path>
+                        <path class="drop-shadow-[0_0_8px_rgba(0,242,255,0.8)]" d="M0,80 Q10,75 20,60 T40,45 T60,55 T80,20 T100,10" fill="none" stroke="#00f2ff" stroke-width="2"></path>
+                    </svg>
+                    <div class="w-full flex justify-between font-label-sm text-[10px] text-on-surface-variant mt-4 absolute bottom-0">
+                        <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donut Chart -->
+            <div class="glass-panel p-8 rounded-xl flex flex-col">
+                <h2 class="font-headline-md text-xl font-bold mb-2" data-i18n="dash.learningdist.title">Learning Distribution</h2>
+                <p class="text-sm text-on-surface-variant mb-10" data-i18n="dash.learningdist.sub">Engagement by SDG category</p>
+                <div class="relative flex-1 flex items-center justify-center">
+                    <svg class="w-48 h-48 -rotate-90">
+                        <circle cx="96" cy="96" fill="none" r="80" stroke="rgba(255,255,255,0.05)" stroke-width="12"></circle>
+                        <circle class="drop-shadow-[0_0_5px_rgba(0,242,255,0.5)]" cx="96" cy="96" fill="none" r="80" stroke="#00f2ff" stroke-dasharray="502" stroke-dashoffset="276" stroke-linecap="round" stroke-width="14"></circle>
+                        <circle cx="96" cy="96" fill="none" r="80" stroke="#bbc3ff" stroke-dasharray="502" stroke-dashoffset="410" stroke-linecap="round" stroke-width="12" transform="rotate(162 96 96)"></circle>
+                    </svg>
+                    <div class="absolute text-center">
+                        <p class="text-3xl font-bold font-headline-md">100%</p>
+                        <p class="text-[10px] uppercase font-label-sm text-on-surface-variant">Coverage</p>
+                    </div>
+                </div>
+                <div class="mt-8 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-primary-container"></span>
+                            <span class="text-sm" data-i18n="dash.social">Social Progress</span>
+                        </div>
+                        <span class="font-bold">45%</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-secondary"></span>
+                            <span class="text-sm" data-i18n="dash.biosphere">Biosphere</span>
+                        </div>
+                        <span class="font-bold">32%</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-surface-container-highest"></span>
+                            <span class="text-sm" data-i18n="dash.economic">Economic Growth</span>
+                        </div>
+                        <span class="font-bold">23%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM SECTIONS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Activity Log -->
+            <div class="glass-panel p-8 rounded-xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="font-headline-md text-xl font-bold" data-i18n="dash.activitylog.title">System Activity Log</h2>
+                    <button class="text-primary-container text-xs font-label-sm hover:underline" data-i18n="dash.viewall">View All</button>
+                </div>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-2 h-10 bg-primary-container/20 rounded-full flex flex-col items-center py-1">
+                            <div class="w-1 h-1 bg-primary-container rounded-full"></div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold" data-i18n="dash.activity1.title">AI Insight Generated</p>
+                            <p class="text-xs text-on-surface-variant" data-i18n="dash.activity1.desc">SDG 13 - Climate Action reports updated for APAC region.</p>
+                            <p class="text-[10px] text-on-surface-variant/60 mt-1">2 minutes ago</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-2 h-10 bg-green-400/20 rounded-full flex flex-col items-center py-1">
+                            <div class="w-1 h-1 bg-green-400 rounded-full"></div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold" data-i18n="dash.activity2.title">New User Joined</p>
+                            <p class="text-xs text-on-surface-variant" data-i18n="dash.activity2.desc">Quantum-certified researcher from Oslo joined the cluster.</p>
+                            <p class="text-[10px] text-on-surface-variant/60 mt-1">14 minutes ago</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-2 h-10 bg-secondary/20 rounded-full flex flex-col items-center py-1">
+                            <div class="w-1 h-1 bg-secondary rounded-full"></div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold" data-i18n="dash.activity3.title">Initiative Milestone</p>
+                            <p class="text-xs text-on-surface-variant" data-i18n="dash.activity3.desc">'Ocean Clean-up 2024' reached 80% funding goal.</p>
+                            <p class="text-[10px] text-on-surface-variant/60 mt-1">1 hour ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Globe -->
+            <div class="glass-panel rounded-xl overflow-hidden relative group">
+                <div class="absolute top-8 left-8 z-10">
+                    <h2 class="font-headline-md text-xl font-bold" data-i18n="dash.planetary.title">Planetary Coverage</h2>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+                        </span>
+                        <p class="text-xs text-primary-container font-label-sm" data-i18n="dash.planetary.live">Live Monitoring</p>
+                    </div>
+                </div>
+                <div class="h-full w-full min-h-[300px] relative bg-surface-container-lowest/50">
+                    <img alt="Globe Visualization" class="w-full h-full object-cover opacity-60 mix-blend-screen"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaUxwFKutwRSvxhTT2lv7DDi-Q8es3Dq5mjPBfngG1fLIF1ZEc5nxR3YX8XwVQS1kwmtKCO95kGgb9C3_2mYwhif6fDz6ERd7uyjliGZbN7YjA6VFbjyvVncvOouccd-1X8dFlq1Fv41k_CIxIq51T4_YIz9Yd445TFiU3boykhge1De2pCVn92ZatMRkqVTMOs7SQt1t4GYEEwHU1uBXb5l2Pvka_UDftrqp8u87pbrcFaxyiZpKAu0WDodhEIT-hls1EArc24Ng"/>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="w-64 h-64 border border-primary-container/20 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                        <div class="absolute w-48 h-48 border border-white/5 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                        <div class="absolute top-1/2 left-1/3 group/marker pointer-events-auto cursor-pointer">
+                            <div class="w-3 h-3 bg-primary-container rounded-full shadow-[0_0_10px_#00f2ff] relative">
+                                <div class="absolute -top-12 -left-1/2 bg-surface p-2 rounded border border-primary-container/30 text-[10px] whitespace-nowrap opacity-0 group-hover/marker:opacity-100 transition-opacity">
+                                    Geneva: 98% SDG Sync
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-surface/80 backdrop-blur-md p-3 rounded-lg border border-white/10">
+                        <div class="flex gap-4">
+                            <div class="text-center">
+                                <p class="text-[10px] text-on-surface-variant font-label-sm">NODES</p>
+                                <p class="text-sm font-bold">14,203</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-[10px] text-on-surface-variant font-label-sm">LATENCY</p>
+                                <p class="text-sm font-bold text-primary-container">12ms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="p-8 border-t border-white/5 flex justify-between items-center">
+        <p class="text-xs text-on-surface-variant" data-i18n="footer.copy">© 2024 SDG Nexus Planetary OS. All protocols active.</p>
+        <div class="flex gap-6">
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.privacy">Privacy Neural-Link</a>
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.security">Security Core</a>
+            <a class="text-xs text-on-surface-variant hover:text-primary-container transition-colors" href="#" data-i18n="footer.api">System API</a>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+    const particleContainer = document.getElementById('particle-container');
+    for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 2 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}vw`;
+        particle.style.top = `${Math.random() * 100}vh`;
+        particle.animate([
+            { transform: 'translate(0, 0)', opacity: 0 },
+            { opacity: 0.3, offset: 0.2 },
+            { transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * -200}px)`, opacity: 0 }
+        ], {
+            duration: (Math.random() * 10 + 10) * 1000,
+            iterations: Infinity,
+            delay: Math.random() * 5000,
+            easing: 'ease-in-out'
+        });
+        particleContainer.appendChild(particle);
+    }
+    document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth) * 20;
+        const y = (e.clientY / window.innerHeight) * 20;
+        document.body.style.backgroundPosition = `${x}px ${y}px`;
+    });
+</script>
+<script src="lang.js"></script>
+</body>
+</html>
